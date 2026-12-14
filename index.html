@@ -22,9 +22,7 @@
   var R = document.documentElement;
   R.classList.add('js');
   try { var t = localStorage.getItem('nini-theme'); if (t === 'dark' || t === 'light') R.dataset.theme = t; } catch (e) {}
-  var m = 'on';
-  try { if (localStorage.getItem('nini-motion') === 'paused') m = 'paused'; } catch (e) {}
-  R.dataset.motion = m;
+  R.dataset.motion = 'on';
   // The hero waits for its own script (a paint made while loading never shows it once before it animates in);
   // the failsafe never leaves anything hidden.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -52,7 +50,7 @@
     No blue in the page's chrome: blue only shows inside the theme studio when a blue theme is picked, and in real screenshots.
   - Nini is a calm render on a white disc (no pink right behind her). She does not perform; the page and its cards move.
   - Motion (Motion 11.18.2, MIT, plus the Web Animations API): transform, opacity and clip-path only. Cards rise, flip, fan,
-    settle and recolour. Nothing loops forever; the seconds flip and the demo's rotating line stop with «Παύση εφέ» and off screen.
+    settle and recolour. Nothing loops forever; the seconds flip and the demo's rotating line stop off screen and for reduced motion.
   - Words: a headline, one line, cards. One drawn underline in the hero is the only hand-drawn touch.
 */
 :root {
@@ -65,6 +63,8 @@
   --doodle: #E689AB; --decor-0: #F0C4D7; --decor-1: #DFD3F9; --decor-2: #F8D4E4;
   --gold: #F7C64A; --gold-deep: #D99A1E; --gold-light: #FFE38A;
   --disc: #FFFEFD; --disc-ring: #FAE4F0; --badge: #3A1626; --on-badge: #FFFEFD;
+  --tsh: 0 1px 0 rgba(255, 255, 255, .8), 0 2px 1px rgba(106, 39, 65, .10), 0 6px 14px rgba(212, 59, 112, .16);
+  --pop-sh: 0 1px 0 #FFE9F1, 0 2px 0 #F2B2C9, 0 3px 0 #EAA0BC, 0 6px 12px rgba(206, 45, 100, .26);
   --scrim: rgba(58, 22, 38, 0.4); --sh: 106, 39, 65; --edge: transparent;
   --elev-resting: 0px 6px 16px rgba(106, 39, 65, 0.07), inset 0px -2px 5px rgba(106, 39, 65, 0.04), inset 0px 2px 4px rgba(255, 255, 255, 0.85);
   --elev-raised: 0px 10px 24px rgba(106, 39, 65, 0.12), 0px 3px 8px rgba(106, 39, 65, 0.08), inset 0px -3px 8px rgba(106, 39, 65, 0.07), inset 0px 3px 6px rgba(255, 255, 255, 0.9);
@@ -89,6 +89,8 @@
     --doodle: #E19AB2; --decor-0: #321D24; --decor-1: #392E40; --decor-2: #422B33;
     --gold: #F7C64A; --gold-deep: #D99A1E; --gold-light: #FFE38A;
     --disc: #301C23; --disc-ring: #24151A; --badge: #F4EBEE; --on-badge: #180E11;
+    --tsh: 0 2px 0 rgba(0, 0, 0, .45), 0 7px 16px rgba(0, 0, 0, .45);
+    --pop-sh: 0 2px 0 #7A3550, 0 3px 0 #5E2439, 0 7px 14px rgba(0, 0, 0, .55);
     --scrim: rgba(0, 0, 0, 0.6); --sh: 0, 0, 0; --edge: #402D33;
     --elev-resting: 0px 6px 16px rgba(0, 0, 0, 0.32), inset 0px 1px 2px rgba(255, 255, 255, 0.05);
     --elev-raised: 0px 10px 24px rgba(0, 0, 0, 0.45), inset 0px 2px 3px rgba(255, 255, 255, 0.06), inset 0px -3px 8px rgba(0, 0, 0, 0.3);
@@ -108,6 +110,8 @@
   --doodle: #E19AB2; --decor-0: #321D24; --decor-1: #392E40; --decor-2: #422B33;
   --gold: #F7C64A; --gold-deep: #D99A1E; --gold-light: #FFE38A;
   --disc: #301C23; --disc-ring: #24151A; --badge: #F4EBEE; --on-badge: #180E11;
+    --tsh: 0 2px 0 rgba(0, 0, 0, .45), 0 7px 16px rgba(0, 0, 0, .45);
+    --pop-sh: 0 2px 0 #7A3550, 0 3px 0 #5E2439, 0 7px 14px rgba(0, 0, 0, .55);
   --scrim: rgba(0, 0, 0, 0.6); --sh: 0, 0, 0; --edge: #402D33;
   --elev-resting: 0px 6px 16px rgba(0, 0, 0, 0.32), inset 0px 1px 2px rgba(255, 255, 255, 0.05);
   --elev-raised: 0px 10px 24px rgba(0, 0, 0, 0.45), inset 0px 2px 3px rgba(255, 255, 255, 0.06), inset 0px -3px 8px rgba(0, 0, 0, 0.3);
@@ -134,6 +138,35 @@ a { color: var(--pink); text-underline-offset: .18em; }
 .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .num small { font-size: .62em; }
 h1, h2, h3 { margin: 0; color: var(--ink); }
+h1, h2 { text-shadow: var(--tsh); }
+.pop, .pop > span { color: var(--pink); text-shadow: var(--pop-sh); }
+.risen .w { overflow: visible; }
+/* Nini next to section headings */
+.h-row { display: flex; align-items: center; gap: clamp(10px, 1.6vw, 18px); }
+.center .h-row { justify-content: center; }
+.h-row h2 { min-width: 0; }
+.peek { flex: none; width: clamp(68px, 9vw, 118px); height: auto; aspect-ratio: 1; margin-block: -14px -6px; transform-origin: 50% 85%; will-change: transform; filter: drop-shadow(0 10px 14px rgba(var(--sh), .16)); }
+/* the category cards: a stack that swaps one card at a time while the stage is stuck */
+.swap__tabs, .swap__count { display: none; }
+.swap-on .swap { height: calc((var(--n, 6) - 1) * 62vh + min(100vh - var(--head), 760px)); margin-top: clamp(-20px, -1vw, -8px); }
+.swap-on .swap__stage { position: sticky; top: calc(var(--head) + 8px); height: min(calc(100vh - var(--head) - 16px), 744px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; width: min(var(--max), calc(100% - 2 * max(16px, env(safe-area-inset-left)))); margin-inline: auto; }
+.swap-on .swap__tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 8px; }
+.swap-on .swap__tabs::-webkit-scrollbar { display: none; }
+.swap-on .swap__tabs { position: relative; z-index: 20; }
+.swap__tabs button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: 700 15px/1 var(--font-ui); cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease); }
+.swap__tabs button[aria-current="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); transform: translateY(-1px); box-shadow: var(--elev-resting); }
+.swap-on .feats { display: block; position: relative; min-height: 0; }
+.swap-on .feat { position: absolute; left: 50%; top: 50%; width: min(640px, 100%); grid-column: auto; will-change: transform, opacity; transform-origin: 50% 80%; }
+.swap-on .feat .feat__in { padding: clamp(22px, 3vw, 34px); border-radius: 30px; box-shadow: var(--elev-floating); }
+.swap-on .feat h3 { font-size: clamp(22px, 2.6vw, 28px); text-shadow: var(--tsh); }
+.swap-on .feat p { font-size: 18px; }
+.swap-on .feat--wide .feat__in { grid-template-columns: minmax(0, 1fr); }
+.swap-on .feat--wide .feat__in > .feat__ex { grid-column: auto; grid-row: auto; margin-top: 6px; }
+.swap-on .feat:nth-child(3n+2) .feat__in { background: linear-gradient(160deg, var(--surface), var(--rose-soft)); }
+.swap-on .feat:nth-child(3n) .feat__in { background: linear-gradient(160deg, var(--rose-soft), var(--surface)); }
+.swap-on .swap__count { display: block; text-align: center; color: var(--muted); font: 700 15px/1 var(--font-num); letter-spacing: .04em; margin: 0; }
+.swap-on .swap__count b { color: var(--pink); font-size: 20px; }
+@media (max-width: 599px) { .swap__tabs { justify-content: flex-start !important; } .swap-on .feat p { font-size: 17px; } }
 h2 { font: 800 clamp(30px, 4.4vw, 48px)/1.12 var(--font-ui); letter-spacing: -0.018em; text-wrap: balance; }
 h3 { font: 800 19px/1.3 var(--font-ui); }
 p { margin: 0; }
@@ -171,15 +204,12 @@ section { padding-block: clamp(64px, 9vw, 116px); }
 .tool { height: 44px; min-width: 44px; border-radius: 999px; border: 1px solid var(--edge); background: var(--surface); box-shadow: var(--elev-resting); display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--ink); padding: 0 14px; font-weight: 700; font-size: 14px; flex: none; }
 .tool .icon { width: 19px; height: 19px; }
 .theme-btn { width: 44px; padding: 0; }
-.theme-btn .moon, .motion-btn .play { display: none; }
+.theme-btn .moon { display: none; }
 :root[data-theme="dark"] .theme-btn .sun { display: none; }
 :root[data-theme="dark"] .theme-btn .moon { display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .sun { display: none; } :root:not([data-theme="light"]) .theme-btn .moon { display: block; } }
-.motion-btn.is-paused .pause { display: none; } .motion-btn.is-paused .play { display: block; }
-.motion-btn .pause, .motion-btn .play { fill: currentColor; stroke: none; }
-@media (max-width: 1023px) { .motion-btn { width: 44px; padding: 0; } .motion-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 @media (max-width: 719px) { .top nav a:not(.nav-try) { display: none; } }
-@media (max-width: 479px) { .top nav { display: none; } .motion-btn { margin-left: auto; } }
+@media (max-width: 479px) { .top nav { display: none; } .theme-btn { margin-left: auto; } }
 
 /* ── buttons ── */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 26px; border-radius: 999px; border: 0; font: 800 19px/1 var(--font-ui); text-decoration: none; transition: transform .22s var(--ease); }
@@ -671,8 +701,6 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.6"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.6"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
@@ -715,11 +743,6 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
       <a href="#looks">Χρώματα</a>
       <a href="#launch" id="navLaunch">Πότε</a>
     </nav>
-    <button class="tool motion-btn" type="button" id="motionToggle" title="Παύση εφέ">
-      <svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg>
-      <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
-      <span id="motionText">Παύση εφέ</span>
-    </button>
     <button class="tool theme-btn" type="button" id="theme" aria-label="Σκούρο θέμα">
       <svg class="icon sun" aria-hidden="true"><use href="#i-moon"/></svg>
       <svg class="icon moon" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -733,7 +756,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
     <div class="wrap hero__in">
       <div class="hero__text">
         <p class="hero__tag" id="heroTag"><span class="tag" id="coverNote">σύντομα</span></p>
-        <h1 id="hero-title" aria-label="Φασούλι το φασούλι, γεμίζει ο κουμπαράς."><span aria-hidden="true"><span class="w"><span>Φασούλι</span></span> <span class="w"><span>το</span></span> <span class="w"><span>φασούλι,</span></span><br><span class="ink-phrase" id="inkPhrase"><span class="w"><span>γεμίζει</span></span> <span class="w"><span>ο</span></span> <span class="w"><span>κουμπαράς.</span></span></span></span><span class="ink-ul" id="inkUl" aria-hidden="true"></span></h1>
+        <h1 id="hero-title" aria-label="Φασούλι το φασούλι, γεμίζει ο κουμπαράς."><span aria-hidden="true"><span class="w"><span>Φασούλι</span></span> <span class="w"><span>το</span></span> <span class="w"><span>φασούλι,</span></span><br><span class="ink-phrase" id="inkPhrase"><span class="w"><span>γεμίζει</span></span> <span class="w"><span>ο</span></span> <span class="w pop"><span>κουμπαράς.</span></span></span></span><span class="ink-ul" id="inkUl" aria-hidden="true"></span></h1>
         <p class="hero__sub" id="heroSub">Τα λεφτά σου, με μια ματιά.</p>
         <div class="ctas" id="heroCtas">
           <a class="btn btn--primary" id="ctaTry" href="#demo">Δοκίμασέ τη</a>
@@ -766,7 +789,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
 (function () {
   var R = document.documentElement;
   var N = window.__nini = { introAt: performance.now() };
-  if (!R.classList.contains('motion-pending') || !Element.prototype.animate) { R.classList.remove('hero-wait'); return; }
+  if (!R.classList.contains('motion-pending') || !Element.prototype.animate) { R.classList.remove('hero-wait'); var t0 = document.getElementById('hero-title'); if (t0) t0.classList.add('risen'); return; }
   var OUT = 'cubic-bezier(.2,.8,.2,1)';
   var $ = function (s) { return document.querySelector(s); };
   var go = function (el, kf, o) { if (!el) return null; o.fill = o.fill || 'backwards'; return el.animate(kf, o); };
@@ -781,6 +804,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
     go($('#heroTag'), [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: T, easing: OUT });
     var words = document.querySelectorAll('#hero-title .w > span');
     [].forEach.call(words, function (w, i) { go(w, [{ transform: 'translateY(165%)' }, { transform: 'none' }], { duration: 650, delay: T + 60 + i * 60, easing: OUT }); });
+    setTimeout(function () { var h = $('#hero-title'); if (h) h.classList.add('risen'); }, T + 60 + words.length * 60 + 700);
     go($('#heroSub'), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: T + 420, easing: OUT });
     go($('#heroCtas'), [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: T + 520, easing: OUT });
     go($('#heroCount'), [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: T + 640, easing: OUT });
@@ -797,7 +821,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
     <div class="wrap demo">
       <div class="demo__text">
         <div class="sec-head" style="margin-bottom:0">
-          <h2 id="demo-title" data-split>Μια κίνηση, στο πι και φι</h2>
+          <div class="h-row"><h2 id="demo-title" data-split>Μια κίνηση, στο <span class="pop">πι και φι</span></h2><img class="peek" data-peek src="assets/nini/recording-transaction.webp" width="384" height="384" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
           <p class="lede" data-rise>Πάτα το + και γράψε ένα ποσό.</p>
         </div>
         <ol class="steps" aria-label="Τα βήματα" data-stagger>
@@ -895,7 +919,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
     <span class="looks__tint is-on" aria-hidden="true"></span><span class="looks__tint" aria-hidden="true"></span>
     <div class="wrap">
       <div class="sec-head center">
-        <h2 id="looks-title" data-split>Η Νινί σου, όπως τη θες.</h2>
+        <div class="h-row"><h2 id="looks-title" data-split>Η Νινί σου, <span class="pop">όπως τη θες.</span></h2><img class="peek" data-peek src="assets/nini/excited.webp" width="384" height="384" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
         <p class="lede" data-rise>Χρώματα, στυλ, φόντο. Τα δεδομένα σου μένουν ίδια.</p>
       </div>
       <div class="studio" id="studio">
@@ -1009,7 +1033,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
   <!-- 4. real screens -->
   <section id="screens" aria-labelledby="screens-title" style="padding-bottom: clamp(40px, 6vw, 72px)">
     <div class="wrap sec-head center">
-      <h2 id="screens-title" data-split>Μια ματιά μέσα</h2>
+      <div class="h-row"><h2 id="screens-title" data-split>Μια ματιά <span class="pop">μέσα</span></h2><img class="peek" data-peek src="assets/nini/curious.webp" width="384" height="384" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
       <p class="lede" data-rise id="galleryHow">Σύρε ή πάτα τα βελάκια.</p>
     </div>
     <div class="gallery" id="carousel" role="region" aria-roledescription="carousel" aria-label="Οθόνες της εφαρμογής">
@@ -1122,7 +1146,13 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
   <!-- 5. what it does -->
   <section id="features" aria-labelledby="features-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="features-title" data-split>Τι κάνει</h2></div>
+      <div class="sec-head"><div class="h-row"><h2 id="features-title" data-split>Τι <span class="pop">κάνει</span></h2><img class="peek" data-peek src="assets/nini/thinking.webp" width="384" height="384" alt="" aria-hidden="true" loading="lazy" decoding="async"></div></div>
+    </div>
+    <div class="swap" id="swap">
+     <div class="swap__stage">
+      <div class="swap__tabs" id="swapTabs" aria-label="Κατηγορίες">
+        <button type="button" data-go="0">Διαθέσιμο</button><button type="button" data-go="1">Προσεχώς</button><button type="button" data-go="2">Καθαρή ροή</button><button type="button" data-go="3">Όρια και στόχοι</button><button type="button" data-go="4">Μία φορά και τέλος</button><button type="button" data-go="5">Ρώτα τη Νινί</button>
+      </div>
       <div class="feats" id="feats">
         <article class="feat feat--wide"><div class="feat__in">
           <div class="feat__head"><span class="well"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span><h3>Διαθέσιμο</h3></div>
@@ -1156,13 +1186,15 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
           <div class="feat__ex"><p class="ask">Πού ξόδεψα τα περισσότερα αυτόν τον μήνα;</p></div>
         </div></article>
       </div>
+      <p class="swap__count" id="swapCount" aria-hidden="true"><b>1</b> / 6</p>
+     </div>
     </div>
   </section>
 
   <!-- 6. care -->
   <section id="care" aria-labelledby="care-title">
     <div class="wrap care">
-      <div class="sec-head"><h2 id="care-title" data-split>Με το χέρι στην καρδιά</h2></div>
+      <div class="sec-head"><div class="h-row"><h2 id="care-title" data-split>Με το χέρι στην <span class="pop">καρδιά</span></h2><img class="peek" data-peek src="assets/nini/encouraging.webp" width="384" height="384" alt="" aria-hidden="true" loading="lazy" decoding="async"></div></div>
       <ul class="facts" id="facts">
         <li><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path d="M8.4 14.6L12.2 18.2L19.8 10.2"/></svg><p><b>Ούτε λεπτό δεν χάνεται.</b> Τα ποσά κρατιούνται σε ακέραια λεπτά.</p></li>
         <li><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path d="M8.4 14.6L12.2 18.2L19.8 10.2"/></svg><p><b>Τα νούμερα τα βγάζει η εφαρμογή.</b> Η Νινί τα εξηγεί, δεν τα μαντεύει.</p></li>
@@ -1177,7 +1209,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
   <section id="launch" aria-labelledby="launch-title" style="padding-top: clamp(32px, 5vw, 64px)">
     <div class="wrap launch">
       <div class="launch__nini" id="launchFrame"><span class="disc" aria-hidden="true"></span><img src="assets/nini/celebrating.webp" width="384" height="384" alt="Η Νινί γιορτάζει με τα χέρια ψηλά" loading="lazy"></div>
-      <h2 id="launch-title">Η Νινί έρχεται σε</h2>
+      <h2 id="launch-title">Η Νινί <span class="pop">έρχεται</span> σε</h2>
       <div class="countdown" data-countdown role="timer" aria-label="Χρόνος μέχρι την κυκλοφορία">
         <div class="tiles" aria-hidden="true">
           <div class="tile"><span class="fl" data-unit="d"><span class="fl-h fl-t"><b>0</b></span><span class="fl-h fl-b"><b>0</b></span></span><span class="tile__unit">μέρες</span></div>
@@ -1225,21 +1257,10 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
   const fine = () => FINE.matches && !reduce();
   const io = 'IntersectionObserver' in window;
 
-  /* ── pause toggle (WCAG 2.2.2): every effect that keeps going stops; remembered on this device ── */
-  let paused = R.dataset.motion === 'paused';
+  /* ── no pause button (removed on request); the system "reduce motion" setting turns the effects off ── */
+  const paused = false;
   const pauseHooks = [];
-  const mBtn = $('#motionToggle'), mText = $('#motionText');
-  function setPaused(p, save) {
-    paused = p;
-    R.dataset.motion = p ? 'paused' : 'on';
-    mText.textContent = p ? 'Συνέχιση εφέ' : 'Παύση εφέ';
-    mBtn.title = mText.textContent;
-    mBtn.classList.toggle('is-paused', p);
-    if (save) { try { localStorage.setItem('nini-motion', p ? 'paused' : 'on'); } catch (e) {} }
-    pauseHooks.forEach((f) => f(p));
-  }
-  setPaused(paused, false);
-  mBtn.addEventListener('click', () => setPaused(!paused, true));
+  try { localStorage.removeItem('nini-motion'); } catch (e) {}
 
   /* ── what is on screen (effects that repeat only run there) ── */
   const seen = new WeakMap();
@@ -1918,7 +1939,12 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
   function splitWords(h) {
     const text = h.textContent.trim().replace(/\s+/g, ' ');
     h.setAttribute('aria-label', text);
-    h.innerHTML = '<span aria-hidden="true">' + text.split(' ').map((w) => '<span class="w"><span>' + esc(w) + '</span></span>').join(' ') + '</span>';
+    const words = [];
+    h.childNodes.forEach((n) => {
+      const pop = n.nodeType === 1 && n.classList.contains('pop');
+      (n.textContent || '').trim().split(/\s+/).filter(Boolean).forEach((w) => words.push([w, pop]));
+    });
+    h.innerHTML = '<span aria-hidden="true">' + words.map(([w, pop]) => '<span class="w' + (pop ? ' pop' : '') + '"><span>' + esc(w) + '</span></span>').join(' ') + '</span>';
   }
   const units = [];
   const staggerIn = (box) => { $$(':scope > *', box).forEach((c, i) => play(c, [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: i * 60, easing: OUT, fill: 'backwards' })); box.classList.remove('pre-stagger'); };
@@ -1928,8 +1954,9 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
       splitWords(h); h.classList.add('pre-split');
       units.push([h, () => {
         const ws = $$('.w > span', h), each = Math.min(60, 500 / ws.length);
-        ws.forEach((w, i) => play(w, [{ transform: 'translateY(165%)' }, { transform: 'none' }], { duration: 620, delay: i * each, easing: OUT, fill: 'backwards' }));
+        const anims = ws.map((w, i) => play(w, [{ transform: 'translateY(165%)' }, { transform: 'none' }], { duration: 620, delay: i * each, easing: OUT, fill: 'backwards' }));
         h.classList.remove('pre-split');
+        Promise.all(anims.map((a) => (a && a.finished) || 0)).then(() => h.classList.add('risen'), () => h.classList.add('risen'));
       }]);
     });
     $$('[data-rise]').forEach((p) => {
@@ -1937,7 +1964,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
       p.classList.add('pre-rise');
       units.push([p, () => { play(p, [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 160, easing: OUT, fill: 'backwards' }); p.classList.remove('pre-rise'); }, .2]);
     });
-    $$('[data-stagger]').concat(WIDE.matches ? [] : [$('#feats'), $('.deck__row')]).forEach((box) => {
+    $$('[data-stagger]').concat(WIDE.matches ? [] : [$('.deck__row')]).forEach((box) => {
       if (!box || !below(box)) return;
       box.classList.add('pre-stagger');
       units.push([box, () => staggerIn(box), .15]);
@@ -1980,16 +2007,78 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
     if (WIDE.matches) {
       deck.style.setProperty('--p', '0');
       M.scroll((p) => deck.style.setProperty('--p', Math.min(1, p * 1.08).toFixed(3)), { target: deck, offset: ['start end', 'center center'] });
-      const box = $('#feats');
-      box.classList.add('is-linked');
-      // cards in the same row settle one after another (left to right)
-      feats.forEach((f) => {
-        const k = feats.filter((g) => g !== f && Math.abs(g.offsetTop - f.offsetTop) < 4 && g.offsetLeft < f.offsetLeft).length, lag = k * .14;
-        f.style.setProperty('--s', '0');
-        M.scroll((p) => f.style.setProperty('--s', Math.max(0, Math.min(1, (p - lag) / (1 - lag))).toFixed(3)), { target: f, offset: ['start end', 'start 66%'] });
-      });
     }
   }
+  /* ── scroll scenes: the category cards swap like a hand of cards; Nini moves in every section ── */
+  (function scenes() {
+    if (reduce()) return;
+    const swap = $('#swap'), cards = $$('#feats > .feat'), tabs = $$('#swapTabs [data-go]'), count = $('#swapCount b');
+    const n = cards.length;
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    $('#features').classList.add('swap-on');
+    swap.style.setProperty('--n', n);
+    const stepPx = () => innerHeight * .62;
+    const stickTop = () => parseFloat(getComputedStyle(swap.firstElementChild).top) || 0;
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.go, top = swap.getBoundingClientRect().top + scrollY - stickTop();
+      scrollTo({ top: top + i * stepPx() + 2, behavior: 'smooth' });
+    }));
+    const peeks = $$('[data-peek]').map((img, k) => ({ img, row: img.parentElement, dir: k % 2 ? 1 : -1 }));
+    const hero = $('#hero'), heroNini = $('#heroStage'), launchNini = $('#launchFrame img');
+    let last = -1, queued = false;
+    function frame() {
+      queued = false;
+      const vh = innerHeight;
+      // read everything first
+      const sw = swap.getBoundingClientRect(), st = stickTop();
+      const rows = peeks.map((p) => p.row.getBoundingClientRect().top);
+      const hr = hero.getBoundingClientRect();
+      const lr = launchNini ? launchNini.getBoundingClientRect().top : 0;
+      // cards: p runs 0 … n-1 while the stage is stuck
+      const p = clamp((st - sw.top) / stepPx(), 0, n - 1);
+      cards.forEach((c, i) => {
+        const d = i - p;
+        let y, r, sc, o;
+        if (d < 0) { const t = clamp(-d, 0, 1.2); y = -t * vh * .42; r = (i % 2 ? 9 : -9) * t; sc = 1 - t * .06; o = clamp(1 - t * 2.2); }
+        else { y = Math.min(d, 3) * 16; r = (i % 2 ? 1.6 : -1.6) * Math.min(d, 3); sc = 1 - Math.min(d, 3) * .055; o = clamp(3 - d); }
+        c.style.transform = `translate(-50%, -50%) translateY(${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        c.style.opacity = o.toFixed(3);
+        c.style.zIndex = String(n - i);
+        c.classList.toggle('is-front', Math.abs(d) < .5);
+      });
+      const cur = Math.round(p);
+      if (cur !== last) {
+        last = cur;
+        tabs.forEach((b, i) => { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        if (count) count.textContent = cur + 1;
+        const on = tabs[cur];
+        if (on && on.parentElement.scrollWidth > on.parentElement.clientWidth) on.parentElement.scrollTo({ left: on.offsetLeft - (on.parentElement.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
+      }
+      // Nini next to each heading: rises in with a spin as it arrives, then drifts up
+      peeks.forEach(({ img, dir }, k) => {
+        const top = rows[k];
+        const e = easeOut(clamp((vh - top) / (vh * .55)));
+        const x = clamp((vh * .45 - top) / (vh * .8));
+        const y = (1 - e) * 80 - x * 34, r = dir * ((1 - e) * 28 - x * 10), sc = .45 + e * .55;
+        img.style.transform = `translateY(${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        img.style.opacity = clamp(e * 1.4).toFixed(3);
+      });
+      // hero: Nini sinks, tilts and shrinks a little as the hero scrolls away
+      const h = clamp(-hr.top / (hr.height * .9));
+      if (heroNini) heroNini.style.transform = h > 0 ? `translateY(${(h * 90).toFixed(1)}px) rotate(${(h * -12).toFixed(2)}deg) scale(${(1 - h * .2).toFixed(3)})` : '';
+      // launch: Nini spins in as the countdown arrives
+      if (launchNini) {
+        const e = easeOut(clamp((vh - lr) / (vh * .6)));
+        launchNini.style.transform = `rotate(${((1 - e) * -200).toFixed(1)}deg) scale(${(.35 + e * .65).toFixed(3)})`;
+      }
+    }
+    const req = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    frame();
+  })();
+
   const late = setTimeout(startReveals, 2500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { clearTimeout(late); enhance(); });
   else { clearTimeout(late); enhance(); }
