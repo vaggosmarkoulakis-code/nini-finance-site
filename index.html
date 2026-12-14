@@ -157,6 +157,8 @@ h1, h2 { text-shadow: var(--tsh); }
 .swap__tabs button[aria-current="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); transform: translateY(-1px); box-shadow: var(--elev-resting); }
 .swap-on .feats { display: block; position: relative; min-height: 0; }
 .swap-on .feat { position: absolute; left: 50%; top: 50%; width: min(640px, 100%); grid-column: auto; will-change: transform, opacity; transform-origin: 50% 80%; }
+.swap-on .feat .feat__in > * { transition: opacity .35s var(--ease); }
+.swap-on .feat:not(.is-front) .feat__in > * { opacity: 0; }
 .swap-on .feat .feat__in { padding: clamp(22px, 3vw, 34px); border-radius: 30px; box-shadow: var(--elev-floating); }
 .swap-on .feat h3 { font-size: clamp(22px, 2.6vw, 28px); text-shadow: var(--tsh); }
 .swap-on .feat p { font-size: 18px; }
