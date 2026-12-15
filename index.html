@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nini Finance">
 <meta property="og:description" content="Η Νινί, ένας ροζ κουμπαράς, σε βοηθά να βλέπεις πού πάνε τα λεφτά σου. Έρχεται σύντομα σε iPhone και Android.">
-<meta property="og:url" content="https://vaggosmarkoulakis-code.github.io/nini-finance-site/">
-<meta property="og:image" content="https://vaggosmarkoulakis-code.github.io/nini-finance-site/og.jpg">
+<meta property="og:url" content="https://nini-finance.netlify.app/">
+<meta property="og:image" content="https://nini-finance.netlify.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="el_GR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://vaggosmarkoulakis-code.github.io/nini-finance-site/">
+<link rel="canonical" href="https://nini-finance.netlify.app/">
 <script>
 (function () {
   var R = document.documentElement;
@@ -146,9 +146,10 @@ h1, h2 { text-shadow: var(--tsh); }
 .center .h-row { justify-content: center; }
 .h-row h2 { min-width: 0; }
 .peek { flex: none; width: clamp(68px, 9vw, 118px); height: auto; aspect-ratio: 1; margin-block: -14px -6px; transform-origin: 50% 85%; will-change: transform; filter: drop-shadow(0 10px 14px rgba(var(--sh), .16)); }
+@media (max-width: 1023px) { .swap-on .swap { --step: 42vh; } }
 /* the category cards: a stack that swaps one card at a time while the stage is stuck */
 .swap__tabs, .swap__count { display: none; }
-.swap-on .swap { height: calc((var(--n, 6) - 1) * 62vh + min(100vh - var(--head), 760px)); margin-top: clamp(-20px, -1vw, -8px); }
+.swap-on .swap { --step: 62vh; height: calc((var(--n, 6) - 1) * var(--step) + min(100vh - var(--head), 760px)); margin-top: clamp(-20px, -1vw, -8px); }
 .swap-on .swap__stage { position: sticky; top: calc(var(--head) + 8px); height: min(calc(100vh - var(--head) - 16px), 744px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; width: min(var(--max), calc(100% - 2 * max(16px, env(safe-area-inset-left)))); margin-inline: auto; }
 .swap-on .swap__tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 8px; }
 .swap-on .swap__tabs::-webkit-scrollbar { display: none; }
@@ -196,7 +197,8 @@ section { padding-block: clamp(64px, 9vw, 116px); }
 .plus-badge { display: inline-flex; align-items: center; font: 800 10.5px/1 var(--font-ui); letter-spacing: .02em; color: var(--on-badge); background: var(--badge); padding: 3px 6px 3px; border-radius: 999px; }
 
 /* ── header (the app's glass tab bar) ── */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--surface); border-bottom: 1px solid var(--line); }
+@media (hover: hover) and (pointer: fine) { .top { background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); } }
 .top__in { display: flex; align-items: center; gap: 12px; min-height: var(--head); }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--pink); flex: none; }
 .brand img { width: 34px; height: 34px; border-radius: 10px; box-shadow: var(--elev-resting); }
@@ -2020,7 +2022,7 @@ footer { padding-block: 26px 44px; border-top: 1px solid var(--line); color: var
     const easeOut = (t) => 1 - Math.pow(1 - t, 3);
     $('#features').classList.add('swap-on');
     swap.style.setProperty('--n', n);
-    const stepPx = () => innerHeight * .62;
+    const stepPx = () => Math.max(1, (swap.offsetHeight - swap.firstElementChild.offsetHeight) / (n - 1));
     const stickTop = () => parseFloat(getComputedStyle(swap.firstElementChild).top) || 0;
     tabs.forEach((b) => b.addEventListener('click', () => {
       const i = +b.dataset.go, top = swap.getBoundingClientRect().top + scrollY - stickTop();
